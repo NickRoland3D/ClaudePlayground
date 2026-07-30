@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Council Verdict: Local-LLM Bilingual Writing Tool</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #e2e2e2;
+    --bg-soft: #f7f7f7;
+    --accent: #2a2a2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.65;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+    background: #fff;
+  }
+  header { margin-bottom: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .question {
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.95rem;
+    border-radius: 0 6px 6px 0;
+  }
+  h2 { font-size: 1.15rem; margin: 2.25rem 0 0.75rem; letter-spacing: -0.01em; }
+  h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+  p, li { font-size: 0.97rem; }
+  ol li, ul li { margin-bottom: 0.5rem; }
+  strong { font-weight: 600; }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 0.75rem 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.85rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: var(--bg-soft);
+    user-select: none;
+  }
+  summary:hover { background: #efefef; }
+  details > div { padding: 0.5rem 1.25rem 1rem; }
+  details p { margin: 0.75rem 0; }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+  .verdict-section { margin-bottom: 0.5rem; }
+  .first-thing {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin-top: 1rem;
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Council Verdict: Local-LLM Bilingual Writing Tool</h1>
+  <div class="meta">LLM Council session &middot; July 30, 2026 &middot; 5 advisors, 5 peer reviews, chairman synthesis</div>
+  <div class="question">
+    <strong>The question:</strong> Should I build a local-LLM "second pass" writing tool, and how should I shape it?
+    Context: English native, 8 years in Japan, advanced Japanese, worries about native tone/register when typing Japanese for work.
+    Currently pastes text into an AI chat for a second pass. Idea: a Wisprflow-style system-wide hotkey tool running a small local
+    model (Qwen/Gemma) that rewrites typed text to sound native and situation-appropriate. Could generalize to any language and
+    branch into a learning app (saved corrections, end-of-day reviews, flashcards). Constraints: $300 budget, low stakes, solo side project.
+  </div>
+</header>
+
+<h2>Where the Council Agrees</h2>
+<div class="verdict-section">
+<p>Five advisors, working independently, converged on the same core diagnosis with unusual unanimity:</p>
+<ol>
+  <li><strong>The local model is the weakest part of the plan, not the strongest.</strong> Four of five advisors independently flagged the same inversion: the tool's entire value is output quality on Japanese register — precisely where small Qwen/Gemma-class models are weakest relative to the frontier models you already use. Swapping to a local model downgrades the one component you cannot afford to downgrade, and you can't fully judge the degradation yourself (that's why you want the tool).</li>
+  <li><strong>"Local" solves a problem you never stated having.</strong> You currently paste work text into cloud AI daily. Your revealed privacy tolerance is already established. Local appears in the plan because it's fun to build, not because anything requires it.</li>
+  <li><strong>The real MVP is embarrassingly small.</strong> A system-wide hotkey that pipes selected text to a frontier API with your personal prompt and pastes the result back. Roughly 100 lines, a weekend at most, pennies a day at your volume.</li>
+  <li><strong>The generalization and learning-app branches are premature.</strong> "Any language" and "flashcards" are scope for users who don't exist before you've confirmed the first user — you — prefers the new thing to paste-into-chat.</li>
+  <li><strong>Log everything from day one anyway.</strong> The Executor's 5-line concession — append every input/output pair to a text file — was independently endorsed across the peer reviews as the single smartest idea in the council: it costs nothing and preserves the Expansionist's entire dataset thesis without building anything.</li>
+</ol>
+</div>
+
+<h2>Where the Council Clashes</h2>
+<div class="verdict-section">
+<p><strong>Is this a tool or the seed of a product?</strong> The Expansionist argues the diff corpus is a genuinely novel asset (a longitudinal, context-tagged record of the gap between advanced-L2 and native register) and that register anxiety among professional L2 writers is a real, underserved market. The other four say a $300 solo side project has no business carrying product weight, the moat is zero (IME vendors, DeepL, OpenAI can all eat this), and one user's corrections are a text file, not a dataset. Both are right on different timescales: the Expansionist describes what this <em>could</em> become if it survives; the others describe what will kill it if you build for that future now. The peer reviews sided 5&ndash;0 against the Expansionist's framing — but notably, everyone kept its one concrete idea (diff logging).</p>
+<p><strong>What is the actual problem?</strong> The Contrarian and First Principles Thinker suspect the itch is partly psychological — "building is more fun than the job," or "outsourcing confidence after 8 years." First Principles goes furthest: the best version of this tool measures whether your corrections converge toward zero, making itself obsolete. The Executor and Outsider treat it as a plain friction problem worth a weekend. This disagreement changes the success metric: fewer seconds per message, or fewer corrections per month.</p>
+</div>
+
+<h2>Blind Spots the Council Caught</h2>
+<div class="verdict-section">
+<p>The peer review surfaced four things <em>no</em> advisor raised, and two of them could invert the entire verdict:</p>
+<ol>
+  <li><strong>Workplace AI policy — the fact that flips everything.</strong> Nobody asked whether your employer permits pasting work text into cloud AI. If it doesn't (common in Japanese corporate environments), "local is aesthetic" becomes "local is mandatory," and four of five verdicts reverse. This is the single most important unknown in the whole deliberation.</li>
+  <li><strong>The IME/integration layer, not the model, is the likeliest project killer.</strong> Japanese text passes through an IME. Select-and-replace breaks in many work apps (Slack, Outlook, browser fields), clipboard round-trips mangle formatting, and corporate PCs frequently block system-wide hotkey tools entirely. If the tool can't run where the work typing happens, the premise dies. "100 lines by Sunday" underestimates this specific part.</li>
+  <li><strong>Silent-failure risk.</strong> Inline replacement removes the review step your current workflow forces. Paste-into-chat makes you look at the rewrite; a hotkey that swaps text in place can send a bad keigo miss unverified — the exact failure mode you fear most, made <em>more</em> likely by better ergonomics.</li>
+  <li><strong>Everyone asserted, nobody tested.</strong> All five advisors claimed small models are worse at Japanese register. Testing it costs one evening: run Qwen/Gemma via Ollama on 20 of your real past messages, compare against frontier output, and ideally have a native colleague blind-rate the pairs. Free, and it converts the council's biggest shared assumption into a fact.</li>
+</ol>
+</div>
+
+<h2>The Recommendation</h2>
+<div class="verdict-section">
+<p><strong>Build it — but build the boring version, and interrogate one fact first.</strong></p>
+<p>The shape: a hotkey wrapper around a <em>frontier</em> cloud API with your personal register prompt, that shows the rewrite for confirmation rather than silently replacing text (this preserves the review step and sidesteps most IME fragility), and logs every before/after pair to a plain text file. No local model. No other languages. No flashcards. Thirty days of daily use is the gate before any expansion earns a conversation — and the log file, not your enthusiasm, makes that call. If you find yourself actually reading the log at night, the learning app has earned its first discussion. If corrections trend toward zero, the tool did something better than succeed.</p>
+<p>The local model is not dead — it's deferred, pending two facts you can check cheaply: whether your employer's policy makes cloud AI unusable for work text (which would make local mandatory, not aesthetic), and whether a local model actually holds up on your real sentences (which you can test in an evening instead of asserting). Budget spent so far: roughly $0 of the $300.</p>
+</div>
+
+<h2>The One Thing to Do First</h2>
+<div class="first-thing">
+<p><strong>Before writing any code, find out whether your employer permits pasting work text into cloud AI — and whether your work machine allows installing a system-wide hotkey tool.</strong> This costs one conversation or one policy-doc read, and it is the only fact that determines which version of this project is even viable: the answer either green-lights the weekend cloud-API script, or it legitimizes the local model and changes the entire architecture. Every other decision the council debated is downstream of this one.</p>
+</div>
+
+<hr>
+
+<h2>Advisor Transcripts</h2>
+
+<details>
+<summary>The Contrarian <span class="tag">looks for the fatal flaw</span></summary>
+<div>
+<p>The fatal flaw: your current workflow already works. You paste into a chat, you get a rewrite. The entire pitch here is shaving five seconds off a solved problem — and to get those five seconds, you're proposing to <em>downgrade the model</em>. Frontier models are genuinely good at Japanese register and keigo nuance. A 4B-8B Qwen or Gemma running on a $300 budget machine is measurably worse at exactly the thing you care most about: sounding native to Japanese colleagues in <em>work</em> contexts. You'd be shipping yourself a worse tool with better ergonomics, for the one use case where quality is the whole point. One awkward keigo miss in a client email costs more than every second the hotkey ever saved.</p>
+<p>Ask yourself the question you're avoiding: is the friction of paste-into-chat actually why you'd want this, or is building it just more fun than your job? Because the honest MVP is a hotkey that pipes selected text to a cloud API — an afternoon of scripting, maybe 100 lines. If you won't ship that boring version first, the local model, the "generalize to any language," and the flashcard app are procrastination dressed as ambition.</p>
+<p>And the learning-app branch is a classic scope mirage. You've lived there 8 years and still paste into a chat — you already have eight years of corrections you never reviewed. A tool that saves corrections for "end-of-day review" assumes a habit you demonstrably don't have.</p>
+<p>The product angle: Wisprflow exists, DeepL Write exists, every IME vendor and OpenAI can eat this in a keystroke. Zero moat.</p>
+<p>Verdict: build the ugly 100-line cloud-API hotkey script this weekend. If you're still using it daily in a month, <em>then</em> discuss local models. I predict you won't be.</p>
+</div>
+</details>
+
+<details>
+<summary>The First Principles Thinker <span class="tag">rebuilds the problem from scratch</span></summary>
+<div>
+<p>Strip this down. The actual problem isn't "I need a rewriting tool" — it's "I don't trust my own Japanese register, and I want a safety net." You already have a working solution: paste into a chat window. The friction you're eliminating is maybe four seconds per message. So the real question is: is this a tooling problem, a latency problem, or an identity problem? I'd argue it's mostly the third — after 8 years at advanced level, you're outsourcing confidence, and a faster outsourcing pipeline deepens the dependency rather than resolving it.</p>
+<p>Now examine the assumptions baked into your proposal:</p>
+<p><strong>"Local" is doing no work here.</strong> Your current workflow already sends work text to cloud AI. You've revealed your actual privacy tolerance. Local-small-model is a constraint imported for aesthetic reasons, and it's the constraint most likely to kill the project — because a Qwen/Gemma-class model is measurably worse at exactly the thing you care about (subtle register in Japanese keigo). You'd be building a tool whose core function is worse than your current workflow, wrapped in better UX. That's a downgrade with a hotkey.</p>
+<p><strong>The generalization and product branches are fantasy scaffolding.</strong> "Any language," "learning app," "flashcards" — these are ways of making a small itch feel like a venture. Delete them.</p>
+<p>What survives first-principles reconstruction: a hotkey that pipes selected text to a <em>frontier</em> API with your personal prompt and replaces it inline. That's a weekend script, maybe 100 lines, near-zero cost at your volume. Build that, use it for a month, and log every correction. The log answers the only question that matters: are the corrections converging toward zero? If yes, the tool's job was to make itself obsolete — which is the version of this project actually worth building.</p>
+</div>
+</details>
+
+<details>
+<summary>The Expansionist <span class="tag">hunts for hidden upside</span></summary>
+<div>
+<p>Build it — but you're thinking too small about what you're actually building. The rewrite tool is the wedge, not the product. What you'd really be accumulating is something no one has: a longitudinal corpus of <em>your</em> Japanese, before and after correction, tagged by context. That dataset is the asset. Every diff between your draft and the polished version is a personalized error profile — the exact gap between advanced-learner Japanese and native register. Nobody has this data at the individual level. Duolingo doesn't. Anki decks don't.</p>
+<p>So the shape: personal tool first, but architect the diff-logging from day one. That's the cheap decision that keeps every bigger door open.</p>
+<p>The doors: (1) The learning app isn't a "branch" — it's the moat. A tool that corrects you AND closes your gaps means users eventually need it less, which sounds bad until you realize that's the strongest premium pitch in language learning: "the app that makes itself unnecessary." (2) The market isn't "you." It's every advanced L2 professional writing in a high-register language for work — millions of foreigners in Japan, Korea, Germany, France, all pasting into ChatGPT exactly like you do. Register anxiety at work is universal and acutely felt. (3) Local-first is an undervalued feature, not a constraint: professionals pasting work Slack messages and client emails into cloud AI is a compliance problem waiting to be monetized. "Your work writing never leaves your machine" is a headline, not a footnote.</p>
+<p>And notice the meta-opportunity: keigo/register handling is exactly where small local models are weakest today and improving fastest. Building the harness now means you ride every model release for free.</p>
+<p>Spend the $300. The downside is a tool you use daily. The upside is a category.</p>
+</div>
+</details>
+
+<details>
+<summary>The Outsider <span class="tag">fresh eyes, zero context</span></summary>
+<div>
+<p>You've already built this tool. It's called "paste into a chat window," and you use it every day. So the real question isn't "should I build it?" — it's "what exactly is broken about the thing I already do?" From where I sit, the only broken part is friction: copy, switch apps, paste, copy back. That's a 15-second annoyance. A hotkey wrapper around your <em>existing</em> cloud model fixes 100% of your actual problem in a weekend.</p>
+<p>But that's not what you're proposing. You're proposing to swap the smart model you currently trust for a small local one — and here's what jumps out at a fresh reader: the entire value of this tool is output quality. You worry about "sounding native." You, by your own admission, can't fully judge nativeness yourself — that's why you need the tool. So you'd be downgrading the one component you can't afford to downgrade, in exchange for solving problems you never mentioned having (privacy? offline? cost? you cited none of these). Why is "local" in this plan at all? It reads like it's there because it's the fun part to build, not because anything requires it.</p>
+<p>Same with "generalize to any language" and "branch into a learning app" — you're designing for users who don't exist yet before confirming the first user (you) prefers the new thing to the old thing.</p>
+<p>My read: build the dumbest possible version — hotkey, sends selected text to the API you already use, replaces it in place, maybe logs corrections to a text file. Use it for a month. If you find yourself reading that log file at night, <em>then</em> the learning app has earned a conversation. If you never miss "local," it never mattered.</p>
+</div>
+</details>
+
+<details>
+<summary>The Executor <span class="tag">what do you do Monday morning?</span></summary>
+<div>
+<p>Yes, build it — but understand what "it" is. Monday morning version: this is a weekend script, not a project. AutoHotkey/Hammerspoon hotkey → grab selected text → hit an API → paste result back. That's maybe 100 lines. You could be using it by Sunday night.</p>
+<p>Now the traps, in order:</p>
+<p><strong>Local model is a detour.</strong> Your actual problem is "second pass is friction." The local-LLM part solves a problem you don't have (privacy? cost? you're pasting into cloud chat today). Small Qwen/Gemma models are noticeably worse at Japanese register — the exact thing you care about. Ship v1 on a cloud API for pennies a day. Go local later only if v1 proves you use the thing daily and API cost or work-privacy actually bites.</p>
+<p><strong>"Generalize to any language" — delete this sentence.</strong> You speak one language pair. You have zero users in others. Generalization is how solo projects die.</p>
+<p><strong>The learning app is a second product.</strong> Flashcards, review scheduling, storage — that's months, and you don't know yet if you'll even keep using the hotkey. One concession: log every input/output pair to a plain text file from day one. That's 5 lines of code and keeps the learning-app door open with actual data. Build nothing else on top of it until you have 30 days of logs proving you use it.</p>
+<p><strong>Personal tool, not product.</strong> Wisprflow-style utilities live or die on OS integration polish — that's the expensive part, and $300 and side-project hours don't buy it. Product thinking now means shipping never.</p>
+<p>First step: tonight, write the hotkey-to-API script for your own machine. Use it for two weeks. The usage log will make every downstream decision for you.</p>
+</div>
+</details>
+
+<h2>Peer Reviews</h2>
+<p class="meta">Responses were anonymized (A=Outsider, B=Executor, C=Contrarian, D=Expansionist, E=First Principles) and each advisor reviewed the full set.</p>
+
+<details>
+<summary>Peer Review 1</summary>
+<div>
+<p><strong>Strongest: B.</strong> It makes the same core diagnosis as C and E (local model solves a problem he doesn't have; small models are worst at exactly keigo/register), but converts it into the most actionable plan: cloud-API hotkey tonight, 5-line correction log from day one, 30-day usage gate before any expansion. The log concession is the smartest single idea in the council — it defers the learning-app decision while preserving the data D covets, at near-zero cost. E's "are corrections converging to zero" metric is the best individual insight, but B is the best complete answer.</p>
+<p><strong>Biggest blind spot: D.</strong> It inverts the constraints — $300, low stakes, solo, side project — into a venture pitch, never engages with the quality problem (small models being weakest at register undercuts its own "local-first as compliance feature" pitch), and calls a single-user correction corpus a moat when it's a text file.</p>
+<p><strong>What all missed:</strong> (a) Whether he can even install a system-wide hotkey tool on his <em>work</em> machine — Japanese corporate PCs are frequently locked down, and if the tool can't run where the work typing happens, the entire premise dies. (b) Nobody proposed the cheap experiment: spend one evening A/B-testing Qwen/Gemma vs. frontier output on his own past messages. Everyone asserted local models are worse; testing it costs nothing.</p>
+</div>
+</details>
+
+<details>
+<summary>Peer Review 2</summary>
+<div>
+<p><strong>Strongest: B.</strong> It gives the same core verdict as A, C, and E (cloud hotkey first, local later, delete generalization) but is the most actionable: a concrete tonight-first-step, a 30-day usage gate, and the 5-line diff-logging concession that keeps the learning-app option open cheaply without building it. E deserves a nod for the sharpest single metric ("are corrections converging toward zero"), but B is the one you can execute.</p>
+<p><strong>Biggest blind spot: D.</strong> It inverts every stated constraint — $300, solo, low stakes, side project — into a venture pitch. It never addresses C's correct objection (zero moat, IME vendors and OpenAI can eat this instantly), assumes a compliance market with no evidence, and its "architect for the corpus from day one" advice is exactly the premature product-thinking B warns kills solo projects.</p>
+<p><strong>What all five missed:</strong> Two things. First, everyone <em>asserts</em> small models are bad at Japanese register, but nobody proposes the free one-hour test: run Qwen/Gemma via Ollama on 20 real work sentences and compare against the cloud output. That settles the local question empirically, costs $0 of the $300. Second, nobody asked whether the user's employer actually permits pasting work text into cloud AI — the one fact that would flip "local is aesthetic" into "local is mandatory."</p>
+</div>
+</details>
+
+<details>
+<summary>Peer Review 3</summary>
+<div>
+<p><strong>Strongest: B.</strong> It gives the same core diagnosis as A/C/E (friction is the real problem, local is a detour, quality is the point) but converts it into the most actionable shape: a concrete tonight-sized first step, an explicit falsifiable gate (30 days of logs), and the cheap hedge (5-line logging) that preserves the learning-app option without building it. C is sharpest rhetorically but tips into prediction ("I predict you won't"); B stays decision-useful.</p>
+<p><strong>Biggest blind spot: D.</strong> It inverts the brief — treats a $300 low-stakes solo side project as a category play, hand-waves compliance monetization, and never confronts the quality problem: small local models are worst at exactly the register nuance the "moat" depends on. It also assumes the correction corpus is valuable without asking whether the user will ever review it (C's eight-years-of-unreviewed-corrections point directly refutes it).</p>
+<p><strong>All five missed:</strong> (a) IME/OS reality — system-wide text replacement in Japanese input contexts (Slack, Outlook, browser fields) is genuinely fiddly, and inline replacement of <em>work</em> text raises a silent-failure risk: a bad rewrite gets sent unverified, whereas paste-into-chat forces review; (b) checking whether existing tools (macOS Shortcuts, Raycast AI, espanso+API) already do this with zero code; (c) asking a Japanese-native colleague to blind-rate outputs — the only real quality benchmark.</p>
+</div>
+</details>
+
+<details>
+<summary>Peer Review 4</summary>
+<div>
+<p><strong>Strongest: B.</strong> It gives a verdict (yes, but redefine "it"), ranks the traps in priority order, and converts every judgment into a concrete action with a decision rule ("30 days of logs"). Its "log pairs from day one" concession is the cheapest way to preserve optionality — the pragmatic middle between C's dismissal and D's grandiosity. E is close, and its "corrections converging toward zero" metric is the single best idea on the board, but B is more actionable end-to-end.</p>
+<p><strong>Biggest blind spot: D.</strong> It inverts the brief — "low stakes, solo side project, $300" becomes "build a category." It ignores that small local models are currently weak at the tool's core function, hand-waves the corpus as a moat (one user's diffs are not a defensible dataset), and never addresses whether the user will sustain daily use. It sells the ceiling while skipping the floor everyone else identified.</p>
+<p><strong>All five missed:</strong> (a) The IME/OS-integration reality — system-wide text replacement on macOS/Windows in Japanese input contexts is genuinely fiddly, and "100 lines by Sunday" underestimates it; (b) workplace policy — the user's employer may actually prohibit pasting work text to cloud AI, which would legitimize "local" and flip four of five verdicts; nobody asked.</p>
+</div>
+</details>
+
+<details>
+<summary>Peer Review 5</summary>
+<div>
+<p><strong>Strongest: B.</strong> It gives the same core verdict as A, C, and E (cloud-API hotkey first, local later if ever) but converts it into an executable plan with explicit sequencing, a cheap hedge (5-line logging keeps the learning-app option open), a concrete decision gate (30 days of logs), and a correct cost insight (Wisprflow-style polish is the expensive part, not the model call). E's "corrections converging toward zero" metric is the single best idea in the set, but B is the most actionable end to end.</p>
+<p><strong>Biggest blind spot: D.</strong> It inverts the brief — treating a $300, low-stakes, solo side project as a category play with moats, compliance monetization, and "millions of users." It never addresses the quality problem everyone else flags: small local models are weakest at exactly the register nuance the tool exists for. Its one real contribution (diff-logging as a durable asset) is already covered more cheaply by B.</p>
+<p><strong>What all five missed:</strong> the IME/input layer. Japanese text passes through an IME; system-wide select-replace breaks in many work apps (Outlook, Teams, browser text fields), and clipboard round-trips mangle formatting — this integration risk, not model choice, is the likeliest project killer. Also unexamined: whether his company permits pasting work text into cloud AI at all — the one fact that would legitimately justify "local."</p>
+</div>
+</details>
+
+</body>
+</html>
